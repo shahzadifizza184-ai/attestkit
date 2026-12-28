@@ -1,0 +1,15 @@
+00:00 | Off-host integrity for canary telemetry
+00:05 | Host writes. Independent verifier checks.
+00:12 | Proves anchored integrity. Nothing more.
+00:20 | Local offline fixtures. No AWS access.
+00:30 | Leaves roll up into a Merkle root.
+00:40 | Anchor paired by cycle slug, not by time.
+00:50 | Host console sees no change after local edit.
+00:58 | Off-host anchor detects the single-leaf edit.
+01:08 | 100 to 58. Partial is not a pass.
+01:18 | Re-run from S3 alone. No vendor access.
+01:25 | Verify your own anchor. Links in README.
+
+clean score: 100
+tampered score: 58
+trust boundary: AttestKit proves the integrity of telemetry once written to the off-host S3 anchor, that committed leaves match the Merkle root/head hash, and that the anchored chain is continuous. It does NOT prove the host was uncompromised before writing telemetry. It does NOT prove a canary fired if no telemetry was generated (absence of telemetry cannot be detected by hashing). It does NOT enforce immutability itself; S3 Object Lock in an independent account is assumed. It complements rather than replaces CloudTrail log validation, which authenticates AWS-delivered files only. It supports evidence for SOC 2 CC7.2, NIST SP 800-53 AU-9, and ISO/IEC 27001:2022 A.8.15; it does not grant certification or compliance guarantees.

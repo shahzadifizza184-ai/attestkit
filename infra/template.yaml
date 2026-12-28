@@ -1,0 +1,104 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >-
+  AttestKit open-core verifier: read-only anchor verification with an
+  Object-Locked, versioned anchor bucket. Replace every placeholder before use.
+
+Parameters:
+  BucketName:
+    Type: String
+    Default: '<YOUR_BUCKET>'
+    Description: Name of the independent off-host anchor bucket.
+  Region:
+    Type: String
+    Default: '<YOUR_REGION>'
+    Description: Region of the independent off-host anchor bucket.
+  Prefix:
+    Type: String
+    Default: '<YOUR_PREFIX>'
+    Description: Prefix under which anchors and leaf sets are stored.
+  CanaryUser:
+    Type: String
+    Default: '<YOUR_CANARY_USER>'
+    Description: Placeholder identifier for the canary operator/user.
+  RetentionDays:
+    Type: Number
+    Default: 365
+    MinValue: 1
+    Description: Configurable S3 Object Lock retention period in days.
+
+Resources:
+  AnchorBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Ref BucketName
+      VersioningConfiguration:
+        Status: Enabled
+      ObjectLockConfiguration:
+        ObjectLockEnabled: Enabled
+        Rule:
+          DefaultRetention:
+            Mode: COMPLIANCE
+            Days: !Ref RetentionDays
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  VerifierRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: AttestKitReadOnlyAnchorAccess
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Sid: ReadAnchorObjectsOnly
+                Effect: Allow
+                Action:
+                  - s3:GetObject
+                Resource:
+                  - !Sub 'arn:aws:s3:::${BucketName}/${Prefix}/*'
+              - Sid: ListAnchorPrefixOnly
+                Effect: Allow
+                Action:
+                  - s3:ListBucket
+                Resource:
+                  - !Sub 'arn:aws:s3:::${BucketName}'
+                Condition:
+                  StringLike:
+                    s3:prefix:
+                      - !Sub '${Prefix}/*'
+
+  VerifierFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: 'attestkit-verifier'
+      Runtime: python3.11
+      Handler: attestkit.lambda_handler.lambda_handler
+      CodeUri: ../
+      Role: !GetAtt VerifierRole.Arn
+      Timeout: 30
+      MemorySize: 256
+      Environment:
+        Variables:
+          BUCKET: !Ref BucketName
+          REGION: !Ref Region
+          PREFIX: !Ref Prefix
+          CANARY_USER: !Ref CanaryUser
+
+Outputs:
+  AnchorBucketName:
+    Description: Independent off-host anchor bucket.
+    Value: !Ref AnchorBucket
+  VerifierRoleArn:
+    Description: Least-privilege read-only verifier role.
+    Value: !GetAtt VerifierRole.Arn
