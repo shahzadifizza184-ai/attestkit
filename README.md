@@ -73,7 +73,7 @@ Two explicit honesty rules:
 
 ```bash
 # No AWS account, no credentials, no network required.
-git clone [YOUR_OPEN_CORE_REPO_URL]
+git clone https://github.com/shahzadifizza184-ai/attestkit
 cd <REPO>/attestkit
 python3 -m venv .venv && . .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
