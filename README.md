@@ -99,8 +99,8 @@ The verifier never calls AWS services other than `s3:GetObject` on `<YOUR_BUCKET
 
 ## Commercial add-ons (self-serve, no contact required)
 
-- **[AttestKit Deployment Kit — $299]([DEPLOYMENT_KIT_URL])** — self-serve deployment package: anchor-bucket/Object Lock templates, publisher wiring guide, verifier configuration, and an auditor replay bundle template.
-- **[AttestKit Assessment / Deployment — $750–$3,000]([ASSESSMENT_URL])** — scoped assessment or assisted deployment on Fiverr.
+- **[AttestKit Deployment Kit — $299](https://parasbutt.gumroad.com/l/attestkit-deployment-kit)** — self-serve deployment package: anchor-bucket/Object Lock templates, publisher wiring guide, verifier configuration, and an auditor replay bundle template.
+- **[AttestKit Evidence Quick-Check — $29](https://parasbutt.gumroad.com/l/khysub)** — 10-point trust-boundary & control readiness self-assessment plus an evidence index.
 
 All purchases and engagement intake happen on those external marketplaces. **No contact forms, no outbound messaging, and no unsolicited outreach.**
 
