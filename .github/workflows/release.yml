@@ -65,7 +65,7 @@ jobs:
           name: release-artifacts
           path: release-artifacts
       - name: Install cosign (SHA-pinned)
-        uses: sigstore/cosign-installer@f713795cb21599bc4e5c4b58cbad1da852d7eeb9 # v3
+        uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3
       - name: Sign and verify every release artifact with cosign keyless OIDC
         working-directory: release-artifacts
         run: |
