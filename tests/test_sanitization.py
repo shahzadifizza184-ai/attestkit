@@ -35,6 +35,10 @@ def _package_files() -> list[Path]:
     for path in ROOT.rglob("*"):
         if any(part in SKIP_DIRS or part.endswith(".egg-info") for part in path.parts):
             continue
+        # SANITIZATION.md documents the forbidden patterns as literal examples and
+        # is excluded from the pre-publish rg check for the same reason.
+        if path.relative_to(ROOT).as_posix() == "SANITIZATION.md":
+            continue
         if path.is_file() and path.suffix not in SKIP_SUFFIXES:
             files.append(path)
     return files

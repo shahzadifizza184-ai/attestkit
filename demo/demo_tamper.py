@@ -22,7 +22,7 @@ _SRC = Path(__file__).resolve().parent.parent / "src"
 if _SRC.is_dir() and str(_SRC) not in sys.path:
     sys.path.insert(0, str(_SRC))
 
-from attestkit import core, report, s3_store
+from attestkit import core, report, s3_store  # noqa: E402
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
 SLUGS = ("cyc-001", "cyc-002", "cyc-003")

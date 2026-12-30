@@ -109,3 +109,12 @@ All purchases and engagement intake happen on those external marketplaces. **No 
 - Report vulnerabilities privately via a **GitHub private security advisory**; see [SECURITY.md](SECURITY.md). We never ask for live lab, production, or credential access to investigate a report.
 - Public material must contain **zero** real host identifiers, account IDs, bucket names, ARNs, or region-specific identifiers. See [SANITIZATION.md](SANITIZATION.md) for the forbidden-identifier checklist and the `rg` pre-publish check.
 - Repository license: [MIT](LICENSE). Copyright 2026 AttestKit Contributors.
+
+## Security, governance and roadmap
+
+- [SECURITY.md](SECURITY.md) — supported versions, private vulnerability reporting (7-day initial response), disclosure policy, no real keys in reports.
+- [THREAT_MODEL.md](THREAT_MODEL.md) — trust boundaries, dual RSA + ML-DSA-65 key handling, honest `WARN` semantics, explicit non-claims, control mapping only.
+- [INCIDENT_RESPONSE.md](INCIDENT_RESPONSE.md) — severity, containment and coordinated-disclosure runbook.
+- [GOVERNANCE.md](GOVERNANCE.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — maintainer roles, review process, release signing policy, community standards.
+- [docs/SBOM.md](docs/SBOM.md) — CycloneDX SBOM generation and signed-release / checksum verification.
+- [SOSS-FUND-PLAN.md](SOSS-FUND-PLAN.md) — security-baseline readiness roadmap and documented lab defects (roadmap, not completion claims).
