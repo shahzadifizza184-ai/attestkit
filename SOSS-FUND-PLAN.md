@@ -8,11 +8,11 @@
 
 | # | Requirement | Repository implementation | Status |
 | --- | --- | --- | --- |
-| 1 | Private vulnerability reporting | [SECURITY.md](SECURITY.md) → <https://github.com/shahzadifizza184-ai/attestkit/security/advisories/new>, 7-day initial response, 90-day coordinated disclosure, no real keys in reports | Docs done; confirm `Private vulnerability reporting` enabled in repo Settings → Security |
-| 2 | Secret scanning (+ push protection) | [SANITIZATION.md](SANITIZATION.md), pytest sanitization test, CI `rg` check; no real identifiers or credentials in public artifacts | Enable/confirm in repo Settings → Security |
-| 3 | CodeQL (code scanning) | [.github/workflows/codeql.yml](.github/workflows/codeql.yml): Python `security-and-quality`, SHA-pinned, least-privilege (`security-events: write` only) | Workflow added; first analysis runs on push/PR to `main` |
-| 4 | Protected branches | `main`: required CI checks, conversation resolution, no force push / deletion | Configure via repo Settings → Branches (or `gh api`, see below) |
-| 5 | Dependabot | [.github/dependabot.yml](.github/dependabot.yml): `pip` and `github-actions`, weekly | Config added; Dependabot activates on default branch |
+| 1 | Private vulnerability reporting | [SECURITY.md](SECURITY.md) → <https://github.com/shahzadifizza184-ai/attestkit/security/advisories/new>, 7-day initial response, 90-day coordinated disclosure, no real keys in reports | **Enabled** — `PUT /private-vulnerability-reporting` returned 204; docs done |
+| 2 | Secret scanning (+ push protection) | [SANITIZATION.md](SANITIZATION.md), pytest sanitization test, CI `rg` check; no real identifiers or credentials in public artifacts | **Enabled** — `security_and_analysis.secret_scanning` and `secret_scanning_push_protection` = `enabled`; 0 secret scanning alerts |
+| 3 | CodeQL (code scanning) | [.github/workflows/codeql.yml](.github/workflows/codeql.yml): Python `security-and-quality`, SHA-pinned, least-privilege (`security-events: write` only) | **Enabled** — CodeQL CI run succeeded on `main` (8 analyses, 3 non-security quality alerts) |
+| 4 | Protected branches | `main`: required CI checks, conversation resolution, no force push / deletion | **Enabled** — `main` protected: required `test (3.11)`, `test (3.12)`, `Analyze (python)`, conversation resolution, force push/deletion disabled |
+| 5 | Dependabot | [.github/dependabot.yml](.github/dependabot.yml): `pip` and `github-actions`, weekly | **Enabled** — weekly `pip` + `github-actions` config detected; Dependabot security updates enabled; Update runs succeeded |
 | 6 | SHA-pinned Actions with minimal `permissions:` | 100% of third-party actions in [ci.yml](.github/workflows/ci.yml), [codeql.yml](.github/workflows/codeql.yml), [release.yml](.github/workflows/release.yml) pinned to full 40-char commit SHAs; top-level `permissions: contents: read`, job-level elevation only where required | Done for all workflows in this commit |
 | + | Threat model | [THREAT_MODEL.md](THREAT_MODEL.md): canonical row hashing, exact cycle-slug pairing, independent-account S3 Object Lock, dual RSA + ML-DSA-65 key handling, honest `WARN` semantics, non-claims, control mapping only | Done |
 | + | Incident response plan | [INCIDENT_RESPONSE.md](INCIDENT_RESPONSE.md): severity matrix, 7-day ack, containment, coordinated disclosure, exposure handling | Done |
@@ -25,7 +25,7 @@
 - [x] Add SHA-pinned [ci.yml](.github/workflows/ci.yml), [codeql.yml](.github/workflows/codeql.yml), [release.yml](.github/workflows/release.yml) with least-privilege `permissions:`.
 - [x] Add weekly [.github/dependabot.yml](.github/dependabot.yml) for `pip` and `github-actions`.
 - [x] Fix three pre-existing baseline blockers so CI is green: sanitization test exclusion for `SANITIZATION.md`, unused import, and intentional `sys.path` import annotation.
-- [ ] Confirm/enable private vulnerability reporting, secret scanning + push protection, Dependabot, CodeQL analysis, and branch protection in GitHub Settings (safe `gh api` attempts plus UI verification).
+- [x] Confirmed/enabled private vulnerability reporting, secret scanning + push protection, Dependabot (+ security updates), CodeQL analysis, and `main` branch protection via safe `gh api` calls; CI and CodeQL runs green on `main`.
 - **Evidence:** green CI run, CodeQL analysis present, Dependabot config detected, branch protection shown in Settings.
 
 ### Week 2 — Trust boundary, disclosure readiness, community docs (~5h)
